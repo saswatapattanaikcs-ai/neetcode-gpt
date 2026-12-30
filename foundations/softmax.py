@@ -8,14 +8,8 @@ class Solution:
         # z is a 1D NumPy array of logits
         # Hint: subtract max(z) for numerical stability before computing exp
         # return np.round(your_answer, 4)
-        pluz = 0
-        ans = []
-        great = np.max(z)
-        for i in z:
-            temp = np.exp(i-great)
-            pluz += (temp)
-            ans.append(temp)
-        for i in range(0,len(ans)):
-            anis = [val/pluz for val in ans]
-        return np.round(anis,4)
+        z_shifted = z - np.max(z)
+        exp_z = np.exp(z_shifted)
+        return np.round(exp_z / np.sum(exp_z), 4)
+
 
