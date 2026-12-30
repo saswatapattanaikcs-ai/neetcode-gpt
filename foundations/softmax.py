@@ -12,9 +12,10 @@ class Solution:
         ans = []
         great = np.max(z)
         for i in z:
-            pluz += (np.pow(np.e,i-great))
-            ans.append((np.pow(np.e,i-great)))
+            temp = np.exp(i-great)
+            pluz += (temp)
+            ans.append(temp)
         for i in range(0,len(ans)):
-            ans.append(ans.pop(0)/pluz)
-        return np.round(ans,4)
+            anis = [val/pluz for val in ans]
+        return np.round(anis,4)
 
